@@ -1,24 +1,16 @@
-//
-//  ContentView.swift
-//  Restaurant
-//
-//  Created by mca on 12.2.26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
+    @StateObject private var store = MenuStore()
 
-#Preview {
-    ContentView()
+    var body: some View {
+        TabView {
+            MenuListView(title: "Пијалоци", items: SampleData.drinks)
+                .tabItem { Label("Пијалоци", systemImage: "cup.and.saucer.fill") }
+
+            MenuListView(title: "Храна", items: SampleData.food)
+                .tabItem { Label("Храна", systemImage: "fork.knife") }
+        }
+        .environmentObject(store)
+    }
 }
